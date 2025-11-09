@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Auction Overlay</title>
+  <style>
+    body {
+      background: transparent;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    .auction-box {
+      border: 2px solid #ff00ff;
+      padding: 20px;
+      display: inline-block;
+      border-radius: 10px;
+    }
+    .timer {
+      font-size: 24px;
+      color: #00ffcc;
+    }
+    .bid {
+      font-size: 28px;
+      margin: 10px 0;
+    }
+    .leaderboard {
+      text-align: left;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="auction-box">
+    <h2 id="item">Auction Item</h2>
+    <p class="bid">Current Bid: <span id="bidAmount">$0</span></p>
+    <p class="timer">Time left: <span id="timeLeft">25</span>s</p>
+    <div class="leaderboard">
+      <h3>Top Bidders:</h3>
+      <ol id="leaders">
+        <li>Nobody yet 😢</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    let time = 25;
+    let bid = 0;
+    const timer = document.getElementById("timeLeft");
+    const bidAmount = document.getElementById("bidAmount");
+    const leaders = document.getElementById("leaders");
+
+    const bidders = [];
+
+    // simple timer loop
+    setInterval(() => {
+      time--;
+      if (time < 0) time = 0;
+      timer.textContent = time;
+    }, 1000);
+
+    // demo bids (replace later with Firebase or Sheet data)
+    setInterval(() => {
+      bid += Math.floor(Math.random() * 10);
+      bidAmount.textContent = "$" + bid;
+      bidders.unshift("Bidder" + Math.floor(Math.random() * 100));
+      leaders.innerHTML = bidders.slice(0, 3).map(b => `<li>${b}</li>`).join("");
+    }, 3000);
+  </script>
+</body>
+</html>
